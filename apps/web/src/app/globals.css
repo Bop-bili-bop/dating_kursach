@@ -185,8 +185,8 @@
 .access-layout { width: min(100% - clamp(2rem,9vw,9rem), 88rem); margin-inline: auto; }
 .access-nav { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; }
 .access-grid { display: grid; grid-template-columns: 1.1fr 1fr; min-height: calc(100svh - 5rem); border: 1px solid var(--border); border-radius: 1.25rem; overflow: clip; }
-.sky-cover { position: relative; isolation: isolate; display: flex; align-items: end; padding: clamp(1.5rem,4vw,4rem); background: #080909; }
-.sky-moon { position: absolute; z-index: -1; width: 86%; aspect-ratio: 1; right: -5%; top: -5%; background: center / cover url('/sky/galileo-moon.webp'); mix-blend-mode: screen; }
+.sky-cover { position: relative; isolation: isolate; overflow: clip; display: flex; align-items: end; padding: clamp(1.5rem,4vw,4rem); background: #080909; }
+.sky-moon { position: absolute; z-index: -1; inset: 4% 5% 32%; background: center top / contain no-repeat url('/sky/galileo-moon.webp'); mix-blend-mode: screen; }
 .sky-cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#080909 2%, transparent 75%); }
 .sky-title { padding-top: 10rem; }
 .sky-title h1 { font-size: clamp(2.6rem,5.5vw,6rem); line-height: .99; letter-spacing: -.065em; max-width: 9ch; font-weight: 500; }
@@ -215,7 +215,7 @@
   .sky-title { padding: 0; }
   .sky-title h1 { font-size: 2.5rem; }
   .sky-title p { display: none; }
-  .sky-moon { background-image: url('/sky/galileo-moon-small.webp'); width: 47%; top: -15%; right: 0; }
+  .sky-moon { background-image: url('/sky/galileo-moon-small.webp'); inset: .5rem .75rem .5rem 58%; background-position: right center; }
   .access-form { padding: 1.6rem 1.25rem; }
 }
 
