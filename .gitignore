@@ -11,6 +11,7 @@ node_modules
 .env.development.local
 .env.test.local
 .env.production.local
+!.env.example
 
 # Testing
 coverage
@@ -36,3 +37,13 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+apps/gateway/storage/
+apps/api/storage/
+
+# Generated reports and local build caches
+/output/
+__pycache__/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.pnpm-store/

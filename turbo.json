@@ -3,9 +3,10 @@
   "ui": "tui",
   "tasks": {
     "build": {
+      "env": ["MEDIA_API_ORIGIN", "NEXT_PUBLIC_API_URL", "NEXT_PUBLIC_CHAT_URL"],
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "lint": {
       "dependsOn": ["^lint"]

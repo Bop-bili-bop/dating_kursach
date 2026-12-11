@@ -3,18 +3,35 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --ui=stream",
+    "dev:backend": "pnpm --filter api dev",
+    "dev:full": "node scripts/dev-local.mjs",
+    "dev:doctor": "node scripts/doctor-local.mjs",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "check-types": "turbo run check-types",
+    "setup:local": "node scripts/setup-local-env.mjs",
+    "test:e2e": "bash tests/browser/run-local.sh",
+    "smoke:full-flow": "node scripts/smoke-full-flow.mjs",
+    "test:auth-refresh": "node scripts/check-auth-refresh.mjs",
+    "test:locale": "node scripts/check-locale.mjs",
+    "test:ui-forms": "node scripts/check-ui-forms.mjs",
+    "test:swagger": "node scripts/check-swagger.mjs",
+    "test:api-security": "node scripts/check-api-security.mjs",
+    "test:astrology": "node scripts/check-astrology.mjs",
+    "db:import-legacy": "node scripts/import-legacy-data.mjs",
+    "test:legacy-import": "node scripts/check-legacy-import.mjs",
+    "infra:up": "docker compose up -d --wait postgres && docker compose run --rm postgres-init",
+    "infra:down": "docker compose down"
   },
   "devDependencies": {
     "prettier": "^3.7.4",
+    "socket.io-client": "^4.8.3",
     "turbo": "^2.10.4",
-    "typescript": "5.9.2"
+    "typescript": "5.9.3"
   },
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "pnpm@12.8.1",
   "engines": {
-    "node": ">=18"
+    "node": ">=20.11"
   }
 }
