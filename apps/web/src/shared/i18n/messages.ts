@@ -1,4 +1,7 @@
 export const messages: Record<string, string> = {
+  "Dating by the stars": "Знайомства за зірками",
+  "Explore birth charts together. When you both like each other, your chat opens.": "Переглядайте карти народження одне одного. Коли симпатія взаємна, відкривається чат.",
+  "Moon photograph": "Світлина Місяця",
   "Your profile was saved, but the photo upload failed. Choose another photo or try again.":
     "Профіль збережено, але фото не завантажилось. Обери інше фото або спробуй ще раз.",
   "Could not connect. Check your internet connection and try again.":

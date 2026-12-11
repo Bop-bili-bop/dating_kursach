@@ -62,10 +62,10 @@ export function AuthForm({ mode }: AuthFormProps) {
         : null;
 
   return (
-    <div className="surface w-full max-w-[432px] rounded-2xl p-6 sm:p-8">
+    <div className="w-full max-w-[430px]">
       <div className="mb-8">
-        <p className="eyebrow">{t("AstroDate account")}</p>
-        <h1 className="font-heading mt-2 text-4xl leading-tight">
+
+        <h1 className="font-heading text-4xl leading-tight sm:text-5xl">
           {isLogin ? t("Sign in") : t("Create your account")}
         </h1>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">

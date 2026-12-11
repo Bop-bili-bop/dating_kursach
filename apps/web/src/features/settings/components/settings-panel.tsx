@@ -109,7 +109,7 @@ export function SettingsPanel() {
         <Button
           onClick={logOut}
           variant="outline"
-          className="mt-5 rounded-xl bg-white"
+          className="mt-5 rounded-xl bg-card"
         >
           <LogOut className="size-4" />
           {t("Sign out")}

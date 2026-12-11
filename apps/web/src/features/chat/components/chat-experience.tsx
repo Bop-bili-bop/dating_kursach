@@ -369,7 +369,7 @@ export function ChatExperience() {
               <button
                 type="submit"
                 disabled={!draft.trim() || mutation.isPending}
-                className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-white transition-colors hover:bg-primary/90 disabled:opacity-40"
+                className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-40"
                 aria-label={t("Send message")}
               >
                 {mutation.isPending ? (
@@ -421,7 +421,7 @@ function Bubble({ message, mine }: { message: Message; mine: boolean }) {
         className={cn(
           "max-w-[78%] rounded-2xl px-4 py-3 text-sm leading-6",
           mine
-            ? "rounded-br-md bg-primary text-white"
+            ? "rounded-br-md bg-primary text-primary-foreground"
             : "rounded-bl-md border bg-card",
         )}
       >
@@ -431,7 +431,7 @@ function Bubble({ message, mine }: { message: Message; mine: boolean }) {
         <p
           className={cn(
             "mt-1 flex items-center justify-end gap-1 text-xs",
-            mine ? "text-white/90" : "text-muted-foreground",
+            mine ? "text-primary-foreground/80" : "text-muted-foreground",
           )}
         >
           {new Date(message.createdAt).toLocaleTimeString([], {

@@ -6,7 +6,7 @@ import { QueryProvider } from "@/shared/providers/query-provider";
 import { LocaleSync } from "@/shared/i18n/locale";
 
 const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
+  src: "./fonts/IBMPlexSans.ttf",
   variable: "--font-geist-sans",
   preload: false,
 });
@@ -18,11 +18,12 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "AstroDate — written in the stars",
+    default: "AstroDate — знайомства за зірками",
     template: "%s · AstroDate",
   },
+  other: { "page-type": "software", "site-kind": "software" },
   description:
-    "Dating with planetary compatibility, personal birth-sky snapshots, and symbolic fate matrices.",
+    "Анкети, карти народження та спілкування після взаємної симпатії.",
 };
 
 export default function RootLayout({
@@ -31,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uk" className={cn("font-sans", geistSans.variable)}>
+    <html lang="uk" data-type="software" data-radius="round" className={cn("font-sans", geistSans.variable)}>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <LocaleSync />
         <QueryProvider>{children}</QueryProvider>

@@ -1,36 +1,15 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app).
+# Вебклієнт AstroDate
 
-## Getting Started
+AstroDate працює на Next.js. Стрічка анкет, взаємні симпатії, чат, редактор профілю та налаштування використовують спільну навігацію. На телефоні основні розділи доступні у нижній панелі. Перемикач УКР / EN зберігає вибір мови в браузері.
 
-First, run the development server:
+[Відкрити AstroDate на Railway](https://web-production-9dc998de.up.railway.app/login)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Запуск і перевірка
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+З кореня репозиторію виконайте `pnpm dev:full` для локальної розробки. Команда `npm run test:e2e` збирає клієнт і API, запускає ізольовану базу PostgreSQL і зберігає HTML-звіт та вкладення в `output/e2e`. Передумови описані у [головному README](../../README.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Оформлення
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load Inter, a custom Google Font.
+Тему визначено у `src/app/globals.css`. Лаймовий колір позначає основну дію та активний розділ. Клавіатурний фокус має видимий контур, а анімація появи заголовка враховує системне налаштування зменшеного руху.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Шрифт IBM Plex Sans постачається локально за ліцензією [SIL Open Font License](src/app/fonts/IBM-Plex-LICENSE.txt). На сторінках входу й реєстрації використано зменшену монохромну версію світлини Місяця з апарата Galileo, NASA/JPL. [Оригінал PIA00405](https://images-assets.nasa.gov/image/PIA00405/PIA00405~orig.jpg)

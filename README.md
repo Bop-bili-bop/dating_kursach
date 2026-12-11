@@ -2,6 +2,8 @@
 
 Astrology-first dating app: **Next.js frontend + one modular NestJS API + PostgreSQL**.
 
+[Open AstroDate on Railway](https://web-production-9dc998de.up.railway.app/login) · [Web client and design assets](apps/web/README.md)
+
 ## Architecture
 
 - `apps/web` — Next.js/React UI on port 3000.
@@ -14,7 +16,7 @@ API paths stay at `/api/v1/...`; Socket.IO namespace is `/chat` on the same serv
 
 ## Run locally
 
-Requires Node.js 20.11+ (Node 22 recommended), pinned PNPM, and Docker Desktop.
+Requires Node.js 24, pinned PNPM, and Docker Desktop.
 
 ```bash
 pnpm install

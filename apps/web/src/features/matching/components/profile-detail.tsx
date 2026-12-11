@@ -330,7 +330,7 @@ export function ProfileDetail({ userId }: { userId: string }) {
             {isMatched ? (
               <Link
                 href={`/chat?with=${profile.userId}`}
-                className="flex h-12 items-center gap-2 rounded-xl border bg-white px-4 text-sm font-medium"
+                className="flex h-12 items-center gap-2 rounded-xl border bg-card px-4 text-sm font-medium"
               >
                 <MessageCircle className="size-4" />
                 {t("Message")}

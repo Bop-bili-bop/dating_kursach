@@ -5,7 +5,7 @@ import {
   Compass,
   Heart,
   MessageCircle,
-  MoonStar,
+  Orbit,
   Settings,
   UserRound,
 } from "lucide-react";
@@ -62,14 +62,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[256px] border-r border-border bg-sidebar px-4 py-6 md:flex md:flex-col">
         <Link
           href="/discover"
-          className="flex items-center gap-3 px-3 text-lg font-medium"
+          className="wordmark px-3"
         >
           <span className="grid size-8 place-items-center text-primary">
-            <MoonStar className="size-5" />
+            <Orbit className="size-5" />
           </span>
           <span>AstroDate</span>
         </Link>
-        <nav aria-label={t("Main navigation")} className="mt-10 grid gap-1">
+        <nav aria-label={t("Main navigation")} className="mt-10 grid gap-2 border-t pt-6">
           {navItems.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
@@ -78,9 +78,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-9 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
+                  "flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
                   active
-                    ? "bg-muted text-foreground"
+                    ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
@@ -97,8 +97,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link
             href="/settings"
             className={cn(
-              "flex h-9 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-              pathname === "/settings" && "bg-muted text-foreground",
+              "flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+              pathname === "/settings" && "bg-primary text-primary-foreground",
             )}
           >
             <Settings className="size-4" />
@@ -140,9 +140,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="flex min-h-16 items-center justify-between border-b px-4 md:hidden">
         <Link
           href="/discover"
-          className="flex min-h-11 items-center gap-2 font-medium"
+          className="flex min-h-11 items-center gap-2 wordmark"
         >
-          <MoonStar className="size-5 text-primary" aria-hidden="true" />
+          <Orbit className="size-5 text-primary" aria-hidden="true" />
           AstroDate
         </Link>
         <LanguageSwitch />
