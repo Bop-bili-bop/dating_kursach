@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/shared/lib/utils";
@@ -16,11 +16,15 @@ const geistMono = localFont({
   preload: false,
 });
 
+export const viewport: Viewport = { themeColor: "#0f0f0f" };
+
 export const metadata: Metadata = {
   title: {
     default: "AstroDate — знайомства за зірками",
     template: "%s · AstroDate",
   },
+  openGraph: { title: "AstroDate — знайомства за зірками", description: "Карти народження, взаємні симпатії та особисті розмови.", images: ["https://web-production-9dc998de.up.railway.app/sky/galileo-moon.webp"] },
+  twitter: { card: "summary_large_image" },
   other: { "page-type": "software", "site-kind": "software" },
   description:
     "Анкети, карти народження та спілкування після взаємної симпатії.",

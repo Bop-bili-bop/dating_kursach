@@ -65,9 +65,9 @@ export function AuthForm({ mode }: AuthFormProps) {
     <div className="w-full max-w-[430px]">
       <div className="mb-8">
 
-        <h1 className="font-heading text-4xl leading-tight sm:text-5xl">
+        <h2 className="font-heading text-4xl leading-tight sm:text-5xl">
           {isLogin ? t("Sign in") : t("Create your account")}
-        </h1>
+        </h2>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
           {isLogin
             ? t("Continue to your profiles, matches, and conversations")
@@ -75,6 +75,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         </p>
       </div>
 
+      <p className="sr-only" role="status">{mutation.isPending ? t(isLogin ? "Signing in…" : "Creating account…") : ""}</p>
       <form
         method="post"
         onSubmit={form.handleSubmit((values) => mutation.mutate(values))}
