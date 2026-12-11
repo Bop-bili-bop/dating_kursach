@@ -13,7 +13,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <LanguageSwitch />
       </nav>
       <main><section className="hero hero--split" data-enter><div className="wrap access-grid">
-        <div className="sky-cover">
+        <div className="hero-text sky-cover">
           <div className="sky-moon" aria-hidden="true" />
           <div className="sky-title">
             <h1>{t("Dating by the stars")}</h1>

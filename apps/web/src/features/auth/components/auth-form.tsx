@@ -135,7 +135,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               type="button"
               disabled={!isHydrated || mutation.isPending}
               onClick={() => setShowPassword((value) => !value)}
-              className="grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="grid size-11 shrink-0 place-items-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
               aria-label={
                 showPassword ? t("Hide password") : t("Show password")
               }
