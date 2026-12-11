@@ -56,24 +56,19 @@ export function TranslatedText({ text }: { text: string }) {
 export function LanguageSwitch() {
   const { locale, setLocale } = useLocale();
   return (
-    <div
-      role="group"
-      aria-label="Мова / Language"
-      className="inline-flex shrink-0 rounded-lg border bg-card p-1"
-    >
-      {(["uk", "en"] as const).map((value) => (
-        <button
-          key={value}
-          type="button"
-          lang={value}
-          aria-label={value === "uk" ? "Українська" : "English"}
-          aria-pressed={locale === value}
-          onClick={() => setLocale(value)}
-          className={`min-h-9 min-w-11 rounded-md px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${locale === value ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted"}`}
-        >
-          {value === "uk" ? "УКР" : "EN"}
-        </button>
-      ))}
-    </div>
+    <label className="language-picker">
+      <span className="sr-only">
+        {locale === "uk" ? "Мова інтерфейсу" : "Interface language"}
+      </span>
+      <select
+        value={locale}
+        onChange={({ currentTarget }) =>
+          setLocale(currentTarget.value === "en" ? "en" : "uk")
+        }
+      >
+        <option value="uk" lang="uk">Українська</option>
+        <option value="en" lang="en">English</option>
+      </select>
+    </label>
   );
 }

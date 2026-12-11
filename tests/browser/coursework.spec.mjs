@@ -284,15 +284,12 @@ test("Мобільний екран · навігація, деталі пари
   await a.evaluate(() => window.scrollTo(0, 0));
   await shot(a, "12-mobile");
   await a.goto(url + "/settings");
-  await a
-    .getByRole("button", { name: "English", exact: true })
-    .filter({ visible: true })
-    .click();
+  const language = a.getByRole("combobox", { name: "Мова інтерфейсу" });
+  await language.focus();
+  await language.press("e");
+  await expect(a.locator("html")).toHaveAttribute("lang", "en");
   await a.reload();
   await expect(a.getByRole("button", { name: "Sign out" })).toBeVisible();
-  await a
-    .getByRole("button", { name: "Українська", exact: true })
-    .filter({ visible: true })
-    .click();
+  await a.getByRole("combobox", { name: "Interface language" }).selectOption("uk");
   await expect(a.getByRole("button", { name: "Вийти" })).toBeVisible();
 });
